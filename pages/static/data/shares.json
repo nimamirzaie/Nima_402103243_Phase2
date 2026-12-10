@@ -1,0 +1,7 @@
+[
+  {"id": 1, "article_id": 1, "user_id": 2, "access": "comment", "created_at": "2026-10-18"},
+  {"id": 2, "article_id": 1, "user_id": 4, "access": "view", "created_at": "2026-10-19"},
+  {"id": 3, "article_id": 2, "user_id": 3, "access": "comment", "created_at": "2026-10-20"},
+  {"id": 4, "article_id": 6, "user_id": 1, "access": "comment", "created_at": "2026-10-22"},
+  {"id": 5, "article_id": 7, "user_id": 3, "access": "view", "created_at": "2026-10-23"}
+]

@@ -1,0 +1,6 @@
+[
+  {"id": 1, "article_id": 1, "author_id": 2, "text": "خلاصه خیلی خوب بود، بخش مدل را بیشتر توضیح بده", "created_at": "2026-10-21"},
+  {"id": 2, "article_id": 1, "author_id": 1, "text": "ممنون، در جلسه بعد توضیح میدهم", "created_at": "2026-10-22"},
+  {"id": 3, "article_id": 2, "author_id": 3, "text": "این مقاله برای پروژه ما مناسب است", "created_at": "2026-10-23"},
+  {"id": 4, "article_id": 6, "author_id": 1, "text": "ممنون از اشتراک", "created_at": "2026-10-24"}
+]

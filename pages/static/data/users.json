@@ -1,0 +1,8 @@
+[
+  {"id": 1, "username": "nima", "email": "nima@example.com", "password": "1234", "role": "user", "is_active": true, "date_joined": "2026-09-05"},
+  {"id": 2, "username": "sara", "email": "sara@example.com", "password": "1234", "role": "user", "is_active": true, "date_joined": "2026-09-18"},
+  {"id": 3, "username": "ali", "email": "ali@example.com", "password": "1234", "role": "user", "is_active": true, "date_joined": "2026-10-02"},
+  {"id": 4, "username": "dr_rahimi", "email": "rahimi@example.com", "password": "1234", "role": "user", "is_active": true, "date_joined": "2026-10-11"},
+  {"id": 5, "username": "mina", "email": "mina@example.com", "password": "1234", "role": "user", "is_active": false, "date_joined": "2026-11-01"},
+  {"id": 6, "username": "admin", "email": "admin@example.com", "password": "admin", "role": "admin", "is_active": true, "date_joined": "2026-09-01"}
+]

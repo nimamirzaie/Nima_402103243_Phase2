@@ -1,0 +1,16 @@
+[
+  {"id": 1, "user_id": 1, "article_id": 1, "status": "reading", "updated_at": "2026-10-01"},
+  {"id": 2, "user_id": 1, "article_id": 2, "status": "done", "updated_at": "2026-10-12"},
+  {"id": 3, "user_id": 1, "article_id": 3, "status": "queue", "updated_at": "2026-09-20"},
+  {"id": 4, "user_id": 1, "article_id": 4, "status": "queue", "updated_at": "2026-10-03"},
+  {"id": 5, "user_id": 1, "article_id": 5, "status": "done", "updated_at": "2026-10-30"},
+  {"id": 6, "user_id": 1, "article_id": 6, "status": "reading", "updated_at": "2026-10-28"},
+  {"id": 7, "user_id": 1, "article_id": 10, "status": "queue", "updated_at": "2026-11-02"},
+  {"id": 8, "user_id": 1, "article_id": 11, "status": "queue", "updated_at": "2026-11-05"},
+  {"id": 9, "user_id": 1, "article_id": 12, "status": "queue", "updated_at": "2026-11-09"},
+  {"id": 10, "user_id": 2, "article_id": 6, "status": "done", "updated_at": "2026-10-10"},
+  {"id": 11, "user_id": 2, "article_id": 7, "status": "reading", "updated_at": "2026-10-05"},
+  {"id": 12, "user_id": 2, "article_id": 1, "status": "queue", "updated_at": "2026-10-20"},
+  {"id": 13, "user_id": 3, "article_id": 8, "status": "queue", "updated_at": "2026-10-15"},
+  {"id": 14, "user_id": 4, "article_id": 9, "status": "done", "updated_at": "2026-10-25"}
+]
