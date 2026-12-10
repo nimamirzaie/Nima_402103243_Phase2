@@ -1,0 +1,16 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | سامانه مطالعه مقالات</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-page="{% block page %}{% endblock %}" data-access="{% block access %}user{% endblock %}">
+  {% include "partials/header.html" %}
+  <div id="flash" aria-live="polite"></div>
+  <main><div class="container">{% block content %}{% endblock %}</div></main>
+  {% include "partials/footer.html" %}
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

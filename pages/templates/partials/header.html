@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{% url 'list' %}">📚 سامانه مطالعه مقالات</a>
+    <button class="nav-toggle" id="navToggle" aria-label="منو">☰ منو</button>
+    <nav class="nav" id="nav" aria-label="منوی اصلی">
+      <!-- منوی کاربر عادی -->
+      <a href="{% url 'list' %}" data-role="user">فهرست مطالعه</a>
+      <a href="{% url 'article_form' %}" data-role="user">افزودن مقاله</a>
+      <!-- منوی ادمین -->
+      <a href="{% url 'admin_reports' %}" data-role="admin">گزارشها</a>
+      <a href="{% url 'admin_users' %}" data-role="admin">مدیریت کاربران</a>
+      <a href="{% url 'admin_categories' %}" data-role="admin">مدیریت دستهبندیها</a>
+      <!-- مهمان -->
+      <a href="{% url 'login' %}" data-role="guest">ورود</a>
+      <a href="{% url 'register' %}" data-role="guest">ثبتنام</a>
+      <span class="who" id="who" data-role="user admin"></span>
+      <button id="logoutBtn" data-role="user admin">خروج</button>
+    </nav>
+  </div>
+</header>
