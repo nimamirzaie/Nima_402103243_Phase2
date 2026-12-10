@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}ورود{% endblock %}{% block page %}login{% endblock %}{% block access %}guest{% endblock %}
+{% block content %}
+<div class="card form-narrow">
+  <h1>ورود به حساب</h1>
+  <form id="loginForm" novalidate>
+    <label for="username">نام کاربری</label><input id="username" name="username" autocomplete="username">
+    <div class="err" data-err="username"></div>
+    <label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password">
+    <div class="err" data-err="password"></div>
+    <div class="actions"><button class="btn" type="submit">ورود</button><a class="btn sec" href="{% url 'register' %}">ثبتنام</a></div>
+  </form>
+  <p class="hint">کاربر نمونه: nima رمز 1234 - ادمین نمونه: admin رمز admin</p>
+</div>
+{% endblock %}

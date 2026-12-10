@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}خلاصه مقاله{% endblock %}{% block page %}summary_form{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{% url 'list' %}">فهرست مطالعه</a> / <a id="backLink" href="#">مقاله</a> / خلاصه</div>
+<div class="card">
+  <h1 id="sumTitle">نوشتن خلاصه</h1>
+  <form id="summaryForm" novalidate>
+    <label for="text">متن خلاصه *</label><textarea id="text" name="text" rows="8"></textarea><div class="err" data-err="text"></div>
+    <label for="attachment">فایل ضمیمه (اختیاری)</label><input id="attachment" type="file" accept="application/pdf,image/*">
+    <div class="hint">پیدیاف یا عکس و حداکثر ۵ مگابایت <span id="oldAtt"></span></div><div class="err" data-err="attachment"></div>
+    <div class="actions"><button class="btn" type="submit">ذخیره خلاصه</button><a class="btn sec" id="cancelLink" href="#">انصراف</a></div>
+  </form>
+</div>
+{% endblock %}
