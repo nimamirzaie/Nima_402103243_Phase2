@@ -67,3 +67,4 @@ th{background:#eef2f8;color:var(--main)}
  table.stack td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 8px}
  table.stack td::before{content:attr(data-l);color:var(--mute);font-size:.82rem}
 }
+[hidden]{display:none!important}
