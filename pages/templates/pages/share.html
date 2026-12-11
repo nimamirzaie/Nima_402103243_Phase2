@@ -1,12 +1,12 @@
-{% extends "base.html" %}{% block title %}اشتراکگذاری{% endblock %}{% block page %}share{% endblock %}
+{% extends "base.html" %}{% block title %}اشتراک‌گذاری{% endblock %}{% block page %}share{% endblock %}
 {% block content %}
-<div class="crumbs"><a href="{% url 'list' %}">فهرست مطالعه</a> / <a id="backLink" href="#">مقاله</a> / اشتراکگذاری</div>
-<div class="card"><h1 id="shTitle">اشتراکگذاری مقاله</h1>
+<div class="crumbs"><a href="{% url 'list' %}">فهرست مطالعه</a> / <a id="backLink" href="#">مقاله</a> / اشتراک‌گذاری</div>
+<div class="card"><h1 id="shTitle">اشتراک‌گذاری مقاله</h1>
   <form id="shareForm" class="grid2" novalidate>
     <div><label for="uname">نام کاربری گیرنده</label><input id="uname" autocomplete="off"><div class="err" data-err="uname"></div></div>
     <div><label for="access">سطح دسترسی</label><select id="access"><option value="view">فقط مشاهده</option><option value="comment">مشاهده و نظر</option></select></div>
-    <div><button class="btn" type="submit">اشتراکگذاری</button></div>
+    <div><button class="btn" type="submit">اشتراک‌گذاری</button></div>
   </form></div>
-<div class="card"><h2>فهرست اشتراکها</h2>
+<div class="card"><h2>فهرست اشتراک‌ها</h2>
   <div class="tbl-wrap"><table class="stack"><thead><tr><th>کاربر</th><th>سطح دسترسی</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="shareRows"></tbody></table></div></div>
 {% endblock %}

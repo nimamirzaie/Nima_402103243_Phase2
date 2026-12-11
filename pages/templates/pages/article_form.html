@@ -9,11 +9,11 @@
       <div><label for="authors">نویسندگان</label><input id="authors" name="authors"><div class="err" data-err="authors"></div></div>
       <div><label for="year">سال</label><input id="year" name="year" type="number" min="1900" max="2100"><div class="err" data-err="year"></div></div>
       <div><label for="doi">دی او آی</label><input id="doi" name="doi" dir="ltr" placeholder="10.xxxx/xxxxx"><div class="err" data-err="doi"></div></div>
-      <div><label for="category_id">دستهبندی *</label><select id="category_id" name="category_id"><option value="">انتخاب کنید</option></select><div class="err" data-err="category_id"></div></div>
+      <div><label for="category_id">دسته‌بندی *</label><select id="category_id" name="category_id"><option value="">انتخاب کنید</option></select><div class="err" data-err="category_id"></div></div>
     </div>
     <label for="link">لینک مقاله</label><input id="link" name="link" dir="ltr" placeholder="https://..."><div class="err" data-err="link"></div>
     <label for="file">فایل مقاله</label><input id="file" name="file" type="file" accept="application/pdf">
-    <div class="hint">فقط پیدیاف و حداکثر ۱۰ مگابایت - حداقل یکی از لینک یا فایل لازم است <span id="oldFile"></span></div>
+    <div class="hint">فقط پی‌دی‌اف و حداکثر ۱۰ مگابایت - حداقل یکی از لینک یا فایل لازم است <span id="oldFile"></span></div>
     <div class="err" data-err="file"></div>
     <div class="actions"><button class="btn" type="submit">ذخیره</button><a class="btn sec" id="cancelLink" href="{% url 'list' %}">انصراف</a></div>
   </form>

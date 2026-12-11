@@ -131,10 +131,10 @@ function listPage() {
     const rows = items.slice((cur - 1) * PER, cur * PER);
     $("#rows").innerHTML = rows.length ? rows.map(({ a, st, acc }) => `<tr>
       <td data-l="عنوان"><a href="${U.detail}?id=${a.id}">${esc(a.title)}</a></td>
-      <td data-l="دستهبندی">${esc(catName(a.category_id))}</td><td data-l="سال">${esc(a.year || "-")}</td>
+      <td data-l="دسته‌بندی">${esc(catName(a.category_id))}</td><td data-l="سال">${esc(a.year || "-")}</td>
       <td data-l="نوع">${acc === "owner" ? "مقاله من" : `<span class="badge b-shared">اشتراکی از ${esc(userName(a.owner_id))}</span>`}</td>
       <td data-l="وضعیت"><span class="badge b-${st}">${STATUS[st]}</span></td></tr>`).join("")
-      : `<tr><td colspan="5" class="empty">مقالهای پیدا نشد</td></tr>`;
+      : `<tr><td colspan="5" class="empty">مقاله‌ای پیدا نشد</td></tr>`;
     pager($("#pager"), items.length, cur, PER, p => { cur = p; render(); });
   }
   ["q", "fcat", "fstatus"].forEach(id => $("#" + id).oninput = () => { cur = 1; render(); });
@@ -159,11 +159,11 @@ function articleFormPage() {
     const d = {}, err = {}, f = $("#file").files[0];
     ["title", "authors", "year", "doi", "category_id", "link"].forEach(k => d[k] = val(k));
     if (!d.title) err.title = "عنوان اجباری است";
-    if (!d.category_id) err.category_id = "دستهبندی اجباری است";
+    if (!d.category_id) err.category_id = "دسته‌بندی اجباری است";
     if (d.year && !(+d.year >= 1900 && +d.year <= 2100)) err.year = "سال معتبر نیست";
     if (d.doi) {
       if (!/^10\.\d{4,9}\/\S+$/.test(d.doi)) err.doi = "قالب دی او آی درست نیست";
-      else if (T.articles.some(a => a.owner_id == u.id && a.doi === d.doi && (!edit || a.id !== edit.id))) err.doi = "شما قبلا مقالهای با این دی او آی ثبت کردهاید";
+      else if (T.articles.some(a => a.owner_id == u.id && a.doi === d.doi && (!edit || a.id !== edit.id))) err.doi = "شما قبلا مقاله‌ای با این دی او آی ثبت کرده‌اید";
     }
     if (d.link && !/^https?:\/\/\S+\.\S+/.test(d.link)) err.link = "لینک معتبر نیست";
     const fe = fileError(f, ["application/pdf"], 10); if (fe) err.file = fe;
@@ -186,11 +186,11 @@ function detailPage() {
   const own = acc === "owner";
   function render() {
     $("#aTitle").textContent = a.title;
-    $("#aMeta").innerHTML = [["دستهبندی", esc(catName(a.category_id))], ["نویسندگان", esc(a.authors || "-")], ["سال", esc(a.year || "-")],
+    $("#aMeta").innerHTML = [["دسته‌بندی", esc(catName(a.category_id))], ["نویسندگان", esc(a.authors || "-")], ["سال", esc(a.year || "-")],
       ["دی او آی", esc(a.doi || "-")], ["صاحب مقاله", esc(userName(a.owner_id))], ["تاریخ ثبت", fd(a.created_at)], ["سطح دسترسی من", ACCESS[acc]],
       ["لینک", a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">باز کردن لینک</a>` : "-"], ["فایل مقاله", esc(a.file || "-")]]
       .map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join("");
-    $("#ownerActions").innerHTML = own ? `<a class="btn sec" href="${U.form}?id=${a.id}">ویرایش</a><a class="btn sec" href="${U.share}?id=${a.id}">اشتراکگذاری</a><button class="btn del" data-act="delArticle">حذف مقاله</button>` : "";
+    $("#ownerActions").innerHTML = own ? `<a class="btn sec" href="${U.form}?id=${a.id}">ویرایش</a><a class="btn sec" href="${U.share}?id=${a.id}">اشتراک‌گذاری</a><button class="btn del" data-act="delArticle">حذف مقاله</button>` : "";
     const st = getStatus(a.id, u.id).status;
     $("#statusBox").innerHTML = `<span class="badge b-${st}">${STATUS[st]}</span> ` + NEXT[st].map(([to, t]) => `<button class="btn sm sec" data-act="status" data-to="${to}">${t}</button>`).join(" ");
     $("#othersBox").hidden = !own;
@@ -200,7 +200,7 @@ function detailPage() {
     }
     const sm = T.summaries.find(s => s.article_id == a.id);
     $("#summaryAction").innerHTML = own ? `<a class="btn sm" href="${U.summary}?id=${a.id}">${sm ? "ویرایش خلاصه" : "نوشتن خلاصه"}</a>` : "";
-    $("#summaryBox").innerHTML = sm ? `<p style="white-space:pre-wrap">${esc(sm.text)}</p>${sm.attachment ? `<p class="hint">فایل ضمیمه: ${esc(sm.attachment)}</p>` : ""}<p class="hint">آخرین ویرایش: ${fd(sm.updated_at)}</p>` : `<p class="empty">هنوز خلاصهای نوشته نشده</p>`;
+    $("#summaryBox").innerHTML = sm ? `<p style="white-space:pre-wrap">${esc(sm.text)}</p>${sm.attachment ? `<p class="hint">فایل ضمیمه: ${esc(sm.attachment)}</p>` : ""}<p class="hint">آخرین ویرایش: ${fd(sm.updated_at)}</p>` : `<p class="empty">هنوز خلاصه‌ای نوشته نشده</p>`;
     const notes = T.notes.filter(n => n.article_id == a.id && n.user_id == u.id);
     $("#noteList").innerHTML = notes.length ? notes.map(n => `<div class="item"><div class="txt">${esc(n.text)}</div><small>${fd(n.created_at)}</small>
       <div class="actions" style="margin-top:4px"><button class="btn sm sec" data-act="edit" data-t="notes" data-id="${n.id}">ویرایش</button><button class="btn sm del" data-act="del" data-t="notes" data-id="${n.id}">حذف</button></div></div>`).join("") : `<p class="empty">یادداشتی ندارید</p>`;
@@ -209,7 +209,7 @@ function detailPage() {
       ${c.author_id == u.id ? `<button class="btn sm sec" data-act="edit" data-t="comments" data-id="${c.id}">ویرایش</button>` : ""}
       ${c.author_id == u.id || own ? `<button class="btn sm del" data-act="del" data-t="comments" data-id="${c.id}">حذف</button>` : ""}</div></div>`).join("") : `<p class="empty">هنوز نظری ثبت نشده</p>`;
     const can = own || acc === "comment";
-    $("#commentForm").hidden = !can; $("#commentHint").textContent = can ? "" : "سطح دسترسی شما فقط مشاهده است و نظر نمیتوانید بنویسید";
+    $("#commentForm").hidden = !can; $("#commentHint").textContent = can ? "" : "سطح دسترسی شما فقط مشاهده است و نظر نمی‌توانید بنویسید";
   }
   function add(table, input, extra) {
     const t = val(input); if (!t) { flash("متن را وارد کنید", "error"); return; }
@@ -233,11 +233,11 @@ function detailPage() {
       item.querySelector(".txt").innerHTML = `<input value="${esc(r.text)}">`;
       item.querySelector(".actions").innerHTML = `<button class="btn sm" data-act="saveEdit" data-t="${t}" data-id="${id}">ذخیره</button><button class="btn sm sec" data-act="cancel">انصراف</button>`;
     } else if (act === "saveEdit") {
-      const v = item.querySelector("input").value.trim(); if (!v) { flash("متن نمیتواند خالی باشد", "error"); return; }
+      const v = item.querySelector("input").value.trim(); if (!v) { flash("متن نمی‌تواند خالی باشد", "error"); return; }
       byId(t, id).text = v; save(t); flash("ویرایش شد"); render();
     } else if (act === "cancel") render();
     else if (act === "delArticle") {
-      if (!confirm("با حذف مقاله همه اشتراکها و نظرها و خلاصه و یادداشتهای آن هم پاک میشود. ادامه میدهید؟")) return;
+      if (!confirm("با حذف مقاله همه اشتراک‌ها و نظرها و خلاصه و یادداشت‌های آن هم پاک می‌شود. ادامه می‌دهید؟")) return;
       ["reading_statuses", "summaries", "notes", "shares", "comments"].forEach(n => { T[n] = T[n].filter(x => x.article_id != a.id); save(n); });
       T.articles = T.articles.filter(x => x.id != a.id); save("articles");
       go(U.list, "مقاله و اطلاعات وابسته به آن حذف شد", "warning");
@@ -267,7 +267,7 @@ function summaryPage() {
 /* ---------- اشتراک گذاری ---------- */
 function sharePage() {
   const a = getArticle(true); if (!a) return;
-  $("#backLink").href = `${U.detail}?id=${a.id}`; $("#backLink").textContent = a.title; $("#shTitle").textContent = "اشتراکگذاری: " + a.title;
+  $("#backLink").href = `${U.detail}?id=${a.id}`; $("#backLink").textContent = a.title; $("#shTitle").textContent = "اشتراک‌گذاری: " + a.title;
   function render() {
     const sh = T.shares.filter(s => s.article_id == a.id);
     $("#shareRows").innerHTML = sh.length ? sh.map(s => `<tr><td data-l="کاربر">${esc(userName(s.user_id))}</td>
@@ -279,7 +279,7 @@ function sharePage() {
     e.preventDefault();
     const n = val("uname"), r = T.users.find(x => x.username === n && x.role === "user"), err = {};
     if (!n) err.uname = "نام کاربری گیرنده را وارد کنید";
-    else if (!r) err.uname = "کاربری با این نام کاربری ثبتنام نکرده";
+    else if (!r) err.uname = "کاربری با این نام کاربری ثبت‌نام نکرده";
     else if (r.id == a.owner_id) err.uname = "اشتراک با خودتان ممکن نیست";
     else if (!r.is_active) err.uname = "این کاربر غیرفعال است";
     else if (T.shares.some(s => s.article_id == a.id && s.user_id == r.id)) err.uname = "این مقاله قبلا با این کاربر اشتراک شده؛ سطح دسترسی را از جدول تغییر دهید";
@@ -294,7 +294,7 @@ function sharePage() {
   $("#shareRows").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     const s = byId("shares", b.dataset.id);
-    if (!confirm("با لغو اشتراک، وضعیت مطالعه و یادداشتهای این کاربر برای مقاله پاک میشود ولی نظرهایش میماند. ادامه میدهید؟")) return;
+    if (!confirm("با لغو اشتراک، وضعیت مطالعه و یادداشت‌های این کاربر برای مقاله پاک می‌شود ولی نظرهایش می‌ماند. ادامه می‌دهید؟")) return;
     T.shares = T.shares.filter(x => x.id != s.id); save("shares");
     T.reading_statuses = T.reading_statuses.filter(x => !(x.article_id == a.id && x.user_id == s.user_id)); save("reading_statuses");
     T.notes = T.notes.filter(x => !(x.article_id == a.id && x.user_id == s.user_id)); save("notes");
@@ -309,7 +309,7 @@ function adminUsersPage() {
   function render() {
     const q = val("uq").toLowerCase(), list = T.users.filter(u => u.username.toLowerCase().includes(q));
     $("#rows").innerHTML = list.slice((cur - 1) * PER, cur * PER).map(u => `<tr><td data-l="نام کاربری">${esc(u.username)}${u.role === "admin" ? " (ادمین)" : ""}</td><td data-l="ایمیل">${esc(u.email)}</td>
-      <td data-l="تاریخ ثبتنام">${fd(u.date_joined)}</td><td data-l="وضعیت"><span class="badge ${u.is_active ? "b-done" : "b-off"}">${u.is_active ? "فعال" : "غیرفعال"}</span></td>
+      <td data-l="تاریخ ثبت‌نام">${fd(u.date_joined)}</td><td data-l="وضعیت"><span class="badge ${u.is_active ? "b-done" : "b-off"}">${u.is_active ? "فعال" : "غیرفعال"}</span></td>
       <td data-l="عملیات">${u.role === "admin" ? "-" : `<button class="btn sm ${u.is_active ? "del" : ""}" data-id="${u.id}">${u.is_active ? "غیرفعال کردن" : "فعال کردن"}</button>`}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">کاربری پیدا نشد</td></tr>`;
     pager($("#pager"), list.length, cur, PER, p => { cur = p; render(); });
   }
@@ -317,7 +317,7 @@ function adminUsersPage() {
   $("#rows").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     const u = byId("users", b.dataset.id);
-    if (u.is_active && !confirm("کاربر غیرفعال شود؟ اطلاعات او پاک نمیشود.")) return;
+    if (u.is_active && !confirm("کاربر غیرفعال شود؟ اطلاعات او پاک نمی‌شود.")) return;
     u.is_active = !u.is_active; save("users"); flash(u.is_active ? "کاربر فعال شد" : "کاربر غیرفعال شد", u.is_active ? "success" : "warning"); render();
   };
   render();
@@ -327,25 +327,25 @@ function adminCategoriesPage() {
   function reset() { $("#catId").value = ""; $("#catName").value = ""; $("#catBtn").textContent = "افزودن"; $("#catCancel").hidden = true; }
   function render() {
     $("#rows").innerHTML = T.categories.map(c => `<tr><td data-l="نام">${esc(c.name)}</td><td data-l="تعداد مقاله">${T.articles.filter(a => a.category_id == c.id).length}</td>
-      <td data-l="عملیات"><button class="btn sm sec" data-act="edit" data-id="${c.id}">ویرایش</button> <button class="btn sm del" data-act="del" data-id="${c.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="3" class="empty">دستهبندیای نیست</td></tr>`;
+      <td data-l="عملیات"><button class="btn sm sec" data-act="edit" data-id="${c.id}">ویرایش</button> <button class="btn sm del" data-act="del" data-id="${c.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="3" class="empty">دسته‌بندی‌ای نیست</td></tr>`;
   }
   f.onsubmit = e => {
     e.preventDefault();
     const n = val("catName"), id = $("#catId").value, err = {};
-    if (!n) err.catName = "نام دستهبندی را وارد کنید";
-    else if (T.categories.some(c => c.name === n && c.id != id)) err.catName = "این دستهبندی قبلا ساخته شده";
+    if (!n) err.catName = "نام دسته‌بندی را وارد کنید";
+    else if (T.categories.some(c => c.name === n && c.id != id)) err.catName = "این دسته‌بندی قبلا ساخته شده";
     if (showErrors(f, err)) return;
     if (id) byId("categories", id).name = n; else T.categories.push({ id: nextId("categories"), name: n });
-    save("categories"); flash(id ? "دستهبندی ویرایش شد" : "دستهبندی ساخته شد"); reset(); render();
+    save("categories"); flash(id ? "دسته‌بندی ویرایش شد" : "دسته‌بندی ساخته شد"); reset(); render();
   };
   $("#catCancel").onclick = reset;
   $("#rows").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     const c = byId("categories", b.dataset.id);
     if (b.dataset.act === "edit") { $("#catId").value = c.id; $("#catName").value = c.name; $("#catBtn").textContent = "ذخیره"; $("#catCancel").hidden = false; $("#catName").focus(); return; }
-    if (T.articles.some(a => a.category_id == c.id)) { flash("دستهبندی که مقاله دارد حذف نمیشود", "error"); return; }
-    if (!confirm("دستهبندی حذف شود؟")) return;
-    T.categories = T.categories.filter(x => x.id != c.id); save("categories"); flash("دستهبندی حذف شد", "warning"); render();
+    if (T.articles.some(a => a.category_id == c.id)) { flash("دسته‌بندی که مقاله دارد حذف نمی‌شود", "error"); return; }
+    if (!confirm("دسته‌بندی حذف شود؟")) return;
+    T.categories = T.categories.filter(x => x.id != c.id); save("categories"); flash("دسته‌بندی حذف شد", "warning"); render();
   };
   render();
 }
@@ -356,7 +356,7 @@ function adminReportsPage() {
   function tbl(title, heads, rows, bar) {
     const max = Math.max(1, ...rows.map(r => r[r.length - 1]));
     return `<div class="card"><h2>${title}</h2><div class="tbl-wrap"><table class="stack"><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}${bar ? "<th></th>" : ""}</tr></thead><tbody>` +
-      (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${heads[i]}">${esc(c)}</td>`).join("")}${bar ? `<td><div class="bar" style="width:${Math.round(r[r.length - 1] / max * 100)}%"></div></td>` : ""}</tr>`).join("") : `<tr><td colspan="${heads.length}" class="empty">دادهای نیست</td></tr>`) + `</tbody></table></div></div>`;
+      (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${heads[i]}">${esc(c)}</td>`).join("")}${bar ? `<td><div class="bar" style="width:${Math.round(r[r.length - 1] / max * 100)}%"></div></td>` : ""}</tr>`).join("") : `<tr><td colspan="${heads.length}" class="empty">داده‌ای نیست</td></tr>`) + `</tbody></table></div></div>`;
   }
   const r1 = sorted(count(T.users.filter(u => u.role === "user"), u => month(u.date_joined))).map(([k, v]) => [mLabel(k), v]);
   const r2 = T.categories.map(c => [c.name, T.articles.filter(a => a.category_id == c.id).length]);
@@ -367,11 +367,11 @@ function adminReportsPage() {
   T.comments.forEach(c => { if (act[c.author_id]) act[c.author_id].c++; });
   const r4 = Object.entries(act).map(([id, v]) => [userName(id), v.s, v.c, v.s + v.c]).sort((x, y) => y[3] - x[3]).slice(0, 10);
   const r5 = sorted(count(T.shares, s => month(s.created_at))).map(([k, v]) => [mLabel(k), v]);
-  $("#reports").innerHTML = tbl("گزارش ۱: تعداد کاربران ثبتنام شده در هر ماه", ["ماه", "تعداد"], r1, true) +
-    tbl("گزارش ۲: تعداد مقالهها در هر دستهبندی", ["دستهبندی", "تعداد"], r2, true) +
-    tbl("گزارش ۳: تعداد مقالههای تمام شده در هر دستهبندی", ["دستهبندی", "تعداد تمام شده"], r3, true) +
-    tbl("گزارش ۴: فعالترین کاربران (ده نفر اول)", ["کاربر", "تعداد خلاصه", "تعداد نظر", "مجموع"], r4, true) +
-    tbl("گزارش ۵: تعداد اشتراکهای ساخته شده در هر ماه", ["ماه", "تعداد اشتراک"], r5, true);
+  $("#reports").innerHTML = tbl("گزارش ۱: تعداد کاربران ثبت‌نام شده در هر ماه", ["ماه", "تعداد"], r1, true) +
+    tbl("گزارش ۲: تعداد مقاله‌ها در هر دسته‌بندی", ["دسته‌بندی", "تعداد"], r2, true) +
+    tbl("گزارش ۳: تعداد مقاله‌های تمام شده در هر دسته‌بندی", ["دسته‌بندی", "تعداد تمام شده"], r3, true) +
+    tbl("گزارش ۴: فعال‌ترین کاربران (ده نفر اول)", ["کاربر", "تعداد خلاصه", "تعداد نظر", "مجموع"], r4, true) +
+    tbl("گزارش ۵: تعداد اشتراک‌های ساخته شده در هر ماه", ["ماه", "تعداد اشتراک"], r5, true);
 }
 
 /* ---------- شروع کار: محافظ دسترسی و ناوبری ---------- */
@@ -394,9 +394,9 @@ function adminReportsPage() {
   $("#navToggle").onclick = () => $("#nav").classList.toggle("open");
   $("#logoutBtn").onclick = () => { localStorage.removeItem("ps_session"); go(U.login, "از حساب خارج شدید"); };
   $("#resetBtn").onclick = () => {
-    if (!confirm("همه تغییرات پاک شود و دادههای نمونه برگردد؟")) return;
+    if (!confirm("همه تغییرات پاک شود و داده‌های نمونه برگردد؟")) return;
     Object.keys(localStorage).filter(k => k.startsWith("ps_")).forEach(k => localStorage.removeItem(k));
-    go(U.login, "دادههای نمونه بازنشانی شد", "warning");
+    go(U.login, "داده‌های نمونه بازنشانی شد", "warning");
   };
   const fl = sessionStorage.getItem("ps_flash");
   if (fl) { sessionStorage.removeItem("ps_flash"); flash(...JSON.parse(fl)); }
