@@ -16,5 +16,6 @@ urlpatterns = [
     path("articles/share/", page("share"), name="share"),
     path("panel/users/", page("admin_users"), name="admin_users"),
     path("panel/categories/", page("admin_categories"), name="admin_categories"),
+    path("panel/comments/", page("admin_comments"), name="admin_comments"),
     path("panel/reports/", page("admin_reports"), name="admin_reports"),
 ]

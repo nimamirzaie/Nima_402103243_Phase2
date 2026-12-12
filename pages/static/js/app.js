@@ -184,6 +184,7 @@ function detailPage() {
   if (!acc) { $("#denied").hidden = false; return; }
   $("#content").hidden = false; $("#crumbTitle").textContent = a.title;
   const own = acc === "owner";
+  let cpage = 1; const CPER = 5;
   function render() {
     $("#aTitle").textContent = a.title;
     $("#aMeta").innerHTML = [["دسته‌بندی", esc(catName(a.category_id))], ["نویسندگان", esc(a.authors || "-")], ["سال", esc(a.year || "-")],
@@ -205,7 +206,10 @@ function detailPage() {
     $("#noteList").innerHTML = notes.length ? notes.map(n => `<div class="item"><div class="txt">${esc(n.text)}</div><small>${fd(n.created_at)}</small>
       <div class="actions" style="margin-top:4px"><button class="btn sm sec" data-act="edit" data-t="notes" data-id="${n.id}">ویرایش</button><button class="btn sm del" data-act="del" data-t="notes" data-id="${n.id}">حذف</button></div></div>`).join("") : `<p class="empty">یادداشتی ندارید</p>`;
     const cm = T.comments.filter(c => c.article_id == a.id).sort((x, y) => x.id - y.id);
-    $("#commentList").innerHTML = cm.length ? cm.map(c => `<div class="item"><b>${esc(userName(c.author_id))}</b> <small>${fd(c.created_at)}</small><div class="txt">${esc(c.text)}</div><div class="actions" style="margin-top:4px">
+    const pages = Math.max(1, Math.ceil(cm.length / CPER)); if (cpage > pages) cpage = pages;
+    const cmPage = cm.slice((cpage - 1) * CPER, cpage * CPER);
+    pager($("#commentPager"), cm.length, cpage, CPER, p => { cpage = p; render(); });
+    $("#commentList").innerHTML = cm.length ? cmPage.map(c => `<div class="item"><b>${esc(userName(c.author_id))}</b> <small>${fd(c.created_at)}</small><div class="txt">${esc(c.text)}</div><div class="actions" style="margin-top:4px">
       ${c.author_id == u.id ? `<button class="btn sm sec" data-act="edit" data-t="comments" data-id="${c.id}">ویرایش</button>` : ""}
       ${c.author_id == u.id || own ? `<button class="btn sm del" data-act="del" data-t="comments" data-id="${c.id}">حذف</button>` : ""}</div></div>`).join("") : `<p class="empty">هنوز نظری ثبت نشده</p>`;
     const can = own || acc === "comment";
@@ -214,6 +218,7 @@ function detailPage() {
   function add(table, input, extra) {
     const t = val(input); if (!t) { flash("متن را وارد کنید", "error"); return; }
     T[table].push({ id: nextId(table), article_id: a.id, text: t, created_at: today(), ...extra });
+    if (table === "comments") cpage = 1e9;
     save(table); $("#" + input).value = ""; flash("ثبت شد"); render();
   }
   $("#noteForm").onsubmit = e => { e.preventDefault(); add("notes", "noteText", { user_id: u.id }); };
@@ -323,10 +328,12 @@ function adminUsersPage() {
   render();
 }
 function adminCategoriesPage() {
-  const f = $("#catForm");
+  const f = $("#catForm"); let cur = 1; const PER = 5;
   function reset() { $("#catId").value = ""; $("#catName").value = ""; $("#catBtn").textContent = "افزودن"; $("#catCancel").hidden = true; }
   function render() {
-    $("#rows").innerHTML = T.categories.map(c => `<tr><td data-l="نام">${esc(c.name)}</td><td data-l="تعداد مقاله">${T.articles.filter(a => a.category_id == c.id).length}</td>
+    const pages = Math.max(1, Math.ceil(T.categories.length / PER)); if (cur > pages) cur = pages;
+    pager($("#pager"), T.categories.length, cur, PER, p => { cur = p; render(); });
+    $("#rows").innerHTML = T.categories.slice((cur - 1) * PER, cur * PER).map(c => `<tr><td data-l="نام">${esc(c.name)}</td><td data-l="تعداد مقاله">${T.articles.filter(a => a.category_id == c.id).length}</td>
       <td data-l="عملیات"><button class="btn sm sec" data-act="edit" data-id="${c.id}">ویرایش</button> <button class="btn sm del" data-act="del" data-id="${c.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="3" class="empty">دسته‌بندی‌ای نیست</td></tr>`;
   }
   f.onsubmit = e => {
@@ -346,6 +353,25 @@ function adminCategoriesPage() {
     if (T.articles.some(a => a.category_id == c.id)) { flash("دسته‌بندی که مقاله دارد حذف نمی‌شود", "error"); return; }
     if (!confirm("دسته‌بندی حذف شود؟")) return;
     T.categories = T.categories.filter(x => x.id != c.id); save("categories"); flash("دسته‌بندی حذف شد", "warning"); render();
+  };
+  render();
+}
+function adminCommentsPage() {
+  let cur = 1; const PER = 6;
+  function render() {
+    const q = val("cq").toLowerCase();
+    const list = T.comments.filter(c => c.text.toLowerCase().includes(q) || userName(c.author_id).toLowerCase().includes(q)).sort((x, y) => y.id - x.id);
+    const pages = Math.max(1, Math.ceil(list.length / PER)); if (cur > pages) cur = pages;
+    $("#rows").innerHTML = list.slice((cur - 1) * PER, cur * PER).map(c => `<tr><td data-l="نویسنده">${esc(userName(c.author_id))}</td>
+      <td data-l="مقاله">${esc((byId("articles", c.article_id) || {}).title || "-")}</td><td data-l="متن نظر">${esc(c.text)}</td><td data-l="تاریخ">${fd(c.created_at)}</td>
+      <td data-l="عملیات"><button class="btn sm del" data-id="${c.id}">حذف</button></td></tr>`).join("") || `<tr><td colspan="5" class="empty">نظری پیدا نشد</td></tr>`;
+    pager($("#pager"), list.length, cur, PER, p => { cur = p; render(); });
+  }
+  $("#cq").oninput = () => { cur = 1; render(); };
+  $("#rows").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (!confirm("این نظر حذف شود؟")) return;
+    T.comments = T.comments.filter(x => x.id != b.dataset.id); save("comments"); flash("نظر حذف شد", "warning"); render();
   };
   render();
 }
@@ -400,6 +426,6 @@ function adminReportsPage() {
   };
   const fl = sessionStorage.getItem("ps_flash");
   if (fl) { sessionStorage.removeItem("ps_flash"); flash(...JSON.parse(fl)); }
-  const pages = { login: loginPage, register: registerPage, list: listPage, article_form: articleFormPage, detail: detailPage, summary_form: summaryPage, share: sharePage, admin_users: adminUsersPage, admin_categories: adminCategoriesPage, admin_reports: adminReportsPage };
+  const pages = { login: loginPage, register: registerPage, list: listPage, article_form: articleFormPage, detail: detailPage, summary_form: summaryPage, share: sharePage, admin_users: adminUsersPage, admin_categories: adminCategoriesPage, admin_comments: adminCommentsPage, admin_reports: adminReportsPage };
   if (pages[page]) pages[page]();
 })();

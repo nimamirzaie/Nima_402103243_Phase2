@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}مدیریت نظرها{% endblock %}{% block page %}admin_comments{% endblock %}{% block access %}admin{% endblock %}
+{% block content %}
+<h1>مدیریت نظرها</h1>
+<p class="hint">ادمین فقط متن نظرها را می‌بیند و می‌تواند هر نظری را حذف کند. ویرایش نظر برای ادمین ممکن نیست و به خلاصه و یادداشت‌ها دسترسی ندارد.</p>
+<div class="card"><label for="cq">جستجو در متن نظر یا نام نویسنده</label><input id="cq" placeholder="بخشی از متن یا نام کاربری"></div>
+<div class="card"><div class="tbl-wrap"><table class="stack"><thead><tr><th>نویسنده</th><th>مقاله</th><th>متن نظر</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager" id="pager"></div></div>
+{% endblock %}
